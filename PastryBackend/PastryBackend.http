@@ -1,0 +1,6 @@
+@PastryBackend_HostAddress = http://localhost:5118
+
+GET {{PastryBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

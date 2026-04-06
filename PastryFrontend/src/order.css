@@ -1,0 +1,121 @@
+.order-page {
+    background-color: #fff7e6;
+    min-height: 100vh;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.order-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.order-container h1 {
+    font-family: 'Playfair Display', serif;
+    color: #4b2e2e;
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.order-container > p {
+    text-align: center;
+    color: #6a3b3b;
+    margin-bottom: 30px;
+}
+
+.order-form {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #4b2e2e;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 10px 12px;
+    border: 1px solid #d4a574;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fffaf4;
+    color: #4b2e2e;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #6a3b3b;
+}
+
+.submit-btn {
+    padding: 12px;
+    background-color: #6a3b3b;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-family: inherit;
+}
+
+.submit-btn:hover:not(:disabled) {
+    background-color: #4b2e2e;
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    padding: 14px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 14px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column;
+    }
+}

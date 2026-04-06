@@ -1,0 +1,89 @@
+.about {
+    background-color: #fff7e6;
+    font-family: 'Courier New', Courier, monospace;
+    min-height: 100vh;
+}
+
+.about-hero {
+    background: #4b2e2e;
+    color: #f7e6d1;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.about-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    border: none;
+    color: #f7e6d1;
+    letter-spacing: 2px;
+}
+
+.about-hero p {
+    font-size: 1.2rem;
+    color: #f0d9c0;
+    font-style: italic;
+}
+
+.about-story {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.about-story h2 {
+    font-family: 'Playfair Display', serif;
+    color: #4b2e2e;
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+}
+
+.about-story p {
+    color: #5a3a3a;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 14px;
+}
+
+.about-values {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.value-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px 24px;
+    width: 200px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+}
+
+.value-card:hover { transform: translateY(-4px); }
+
+.value-icon { font-size: 2.2rem; display: block; margin-bottom: 10px; }
+
+.value-card h3 {
+    color: #4b2e2e;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.value-card p {
+    color: #6a3b3b;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .about-hero h1 { font-size: 1.8rem; }
+    .value-card { width: 160px; }
+}

@@ -1,0 +1,110 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 28px;
+    background-color: #4b2e2e;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #f7e6d1;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+nav ul li a,
+nav ul li .nav-contact {
+    text-decoration: none;
+    color: #f0d9c0;
+    font-size: 0.95rem;
+    padding: 7px 14px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+    display: block;
+}
+
+nav ul li a:hover,
+nav ul li .nav-contact:hover,
+nav ul li a.active {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+/* Hamburger icon */
+.menu-icon {
+    display: none;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #f0d9c0;
+    border-radius: 2px;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+}
+
+.hamburger::before { top: -7px; }
+.hamburger::after { top: 7px; }
+
+.hamburger.open { background: transparent; }
+.hamburger.open::before { transform: rotate(45deg); top: 0; }
+.hamburger.open::after { transform: rotate(-45deg); top: 0; }
+
+@media (max-width: 768px) {
+    .menu-icon { display: block; }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        background: #4b2e2e;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .nav.open { display: block; }
+
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 0;
+        gap: 0;
+    }
+
+    nav ul li a,
+    nav ul li .nav-contact {
+        padding: 12px 24px;
+        border-radius: 0;
+    }
+}

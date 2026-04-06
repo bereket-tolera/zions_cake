@@ -1,0 +1,100 @@
+.contact {
+    padding: 40px 30px;
+    background-color: #f7e6d1;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 800px;
+    margin: 30px auto;
+    color: #4b2e2e;
+}
+
+.contact h2 {
+    font-size: 2rem;
+    font-family: 'Playfair Display', serif;
+    color: #6a3b3b;
+    text-align: center;
+    margin-bottom: 16px;
+    border-bottom: 3px solid #6a3b3b;
+    padding-bottom: 10px;
+}
+
+.contact > p {
+    font-size: 1.1rem;
+    text-align: center;
+    margin: 8px 0;
+    color: #4b2e2e;
+}
+
+.contact ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 10px 0 24px;
+}
+
+.contact ul li a {
+    color: #6a3b3b;
+    font-size: 1rem;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.contact ul li a:hover { color: #b35900; }
+
+/* Contact form */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+    border-top: 1px solid #d4a574;
+    padding-top: 20px;
+}
+
+.contact-form h3 {
+    color: #4b2e2e;
+    font-size: 1.2rem;
+    margin: 0 0 4px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 10px 14px;
+    border: 1px solid #d4a574;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fffaf4;
+    color: #4b2e2e;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: #6a3b3b; }
+
+.contact-form button {
+    padding: 11px;
+    background: #6a3b3b;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: inherit;
+}
+
+.contact-form button:hover:not(:disabled) { background: #4b2e2e; }
+.contact-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.form-success { color: #155724; font-size: 0.95rem; text-align: center; }
+.form-error { color: #721c24; font-size: 0.95rem; text-align: center; }
+
+@media (max-width: 767px) {
+    .contact { padding: 24px 16px; margin: 20px 10px; }
+    .contact ul { gap: 12px; }
+}
