@@ -1,0 +1,29 @@
+# ===== .NET Backend =====
+PastryBackend/bin/
+PastryBackend/obj/
+PastryBackend/wwwroot/uploads/
+PastryBackend/*.user
+PastryBackend/.vs/
+
+# EF migrations compiled output (keep the .cs files, ignore compiled)
+*.suo
+*.user
+.vs/
+
+# =====  React Frontend =====
+PastryFrontend/node_modules/
+PastryFrontend/build/
+PastryFrontend/.env.local
+PastryFrontend/.env.development.local
+PastryFrontend/.env.test.local
+PastryFrontend/.env.production.local
+PastryFrontend/npm-debug.log*
+PastryFrontend/yarn-debug.log*
+PastryFrontend/yarn-error.log*
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Logs =====
+*.log
