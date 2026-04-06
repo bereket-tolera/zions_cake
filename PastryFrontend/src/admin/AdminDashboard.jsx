@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import MenuManager from './MenuManager';
-import OrdersManager from './OrdersManager';
 import CakeRequestsManager from './CakeRequestsManager';
 import MessagesManager from './MessagesManager';
+import ProfileManager from './ProfileManager';
 import './admin.css';
 
-const TABS = ['Menu', 'Orders', 'Cake Requests', 'Messages'];
+const TABS = ['Menu', 'Cake Requests', 'Messages'];
 
 function AdminDashboard() {
     const [activeTab, setActiveTab] = useState('Menu');
@@ -39,7 +39,15 @@ function AdminDashboard() {
                         </button>
                     ))}
                 </nav>
-                <button className="logout-btn" onClick={handleLogout}>Logout</button>
+                <div className="sidebar-bottom">
+                    <button
+                        className={`sidebar-btn profile-btn ${activeTab === 'Profile' ? 'active' : ''}`}
+                        onClick={() => setActiveTab('Profile')}
+                    >
+                        ⚙️ Profile
+                    </button>
+                    <button className="logout-btn" onClick={handleLogout}>Logout</button>
+                </div>
             </aside>
 
             <main className="admin-main">
@@ -48,9 +56,9 @@ function AdminDashboard() {
                 </div>
                 <div className="admin-content">
                     {activeTab === 'Menu' && <MenuManager />}
-                    {activeTab === 'Orders' && <OrdersManager />}
                     {activeTab === 'Cake Requests' && <CakeRequestsManager />}
                     {activeTab === 'Messages' && <MessagesManager />}
+                    {activeTab === 'Profile' && <ProfileManager />}
                 </div>
             </main>
         </div>

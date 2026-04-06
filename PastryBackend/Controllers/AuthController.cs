@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -49,6 +50,50 @@ public class AuthController : ControllerBase
         _db.Users.Add(admin);
         await _db.SaveChangesAsync();
         return Ok(new { message = "Admin created. Username: admin, Password: admin123" });
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpGet("profile")]
+    public async Task<IActionResult> GetProfile()
+    {
+        var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+        var user = await _db.Users.FindAsync(userId);
+        if (user == null) return NotFound();
+        return Ok(new { user.Id, user.Username, user.Role, user.CreatedAt });
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPut("profile")]
+    public async Task<IActionResult> UpdateProfile([FromBody] UpdateProfileRequest request)
+    {
+        var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+        var user = await _db.Users.FindAsync(userId);
+        if (user == null) return NotFound();
+
+        if (await _db.Users.AnyAsync(u => u.Username == request.Username && u.Id != userId))
+            return BadRequest(new { message = "Username already taken" });
+
+        user.Username = request.Username;
+        await _db.SaveChangesAsync();
+
+        var token = GenerateToken(user);
+        return Ok(new { message = "Profile updated", token, username = user.Username });
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPut("change-password")]
+    public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordRequest request)
+    {
+        var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+        var user = await _db.Users.FindAsync(userId);
+        if (user == null) return NotFound();
+
+        if (!BCrypt.Net.BCrypt.Verify(request.CurrentPassword, user.PasswordHash))
+            return BadRequest(new { message = "Current password is incorrect" });
+
+        user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
+        await _db.SaveChangesAsync();
+        return Ok(new { message = "Password changed successfully" });
     }
 
     private string GenerateToken(User user)

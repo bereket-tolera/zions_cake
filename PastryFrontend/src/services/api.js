@@ -23,6 +23,10 @@ export const uploadImage = (file) => {
 // Auth
 export const login = (username, password) =>
     api.post('/auth/login', { username, password });
+export const getProfile = () => api.get('/auth/profile');
+export const updateProfile = (username) => api.put('/auth/profile', { username });
+export const changePassword = (currentPassword, newPassword) =>
+    api.put('/auth/change-password', { currentPassword, newPassword });
 
 // Menu
 export const getMenuItems = (category) =>
@@ -32,14 +36,6 @@ export const getAllMenuItemsAdmin = () => api.get('/menuitems/all');
 export const createMenuItem = (data) => api.post('/menuitems', data);
 export const updateMenuItem = (id, data) => api.put(`/menuitems/${id}`, data);
 export const deleteMenuItem = (id) => api.delete(`/menuitems/${id}`);
-
-// Orders
-export const placeOrder = (data) => api.post('/orders', data);
-export const getOrders = (status) =>
-    api.get('/orders', { params: status ? { status } : {} });
-export const updateOrderStatus = (id, status) =>
-    api.patch(`/orders/${id}/status`, { status });
-export const deleteOrder = (id) => api.delete(`/orders/${id}`);
 
 // Cake Requests
 export const submitCakeRequest = (data) => api.post('/cakerequests', data);

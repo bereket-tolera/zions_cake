@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PastryBackend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1fec724a0e2f0bfa8b7045ec39584017429f893c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+448a5e4b0051686d66488e35a60582ad670d987f")]
 [assembly: System.Reflection.AssemblyProductAttribute("PastryBackend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PastryBackend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

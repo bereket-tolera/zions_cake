@@ -9,7 +9,6 @@ public class AppDbContext : DbContext
 
     public DbSet<User> Users => Set<User>();
     public DbSet<MenuItem> MenuItems => Set<MenuItem>();
-    public DbSet<Order> Orders => Set<Order>();
     public DbSet<CakeRequest> CakeRequests => Set<CakeRequest>();
     public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
 
