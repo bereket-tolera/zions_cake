@@ -1,89 +1,177 @@
 .about {
-    background-color: #fff7e6;
-    font-family: 'Courier New', Courier, monospace;
+    background-color: #fdf6ee;
     min-height: 100vh;
+    font-family: 'Lato', sans-serif;
+    overflow: hidden;
 }
 
 .about-hero {
-    background: #4b2e2e;
-    color: #f7e6d1;
+    background: linear-gradient(160deg, #1a0a04 0%, #3d1a08 50%, #6b3010 100%);
     text-align: center;
-    padding: 60px 20px;
+    padding: 90px 20px 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-hero::before {
+    content: '✦';
+    position: absolute;
+    font-size: 18rem;
+    color: rgba(232,168,124,0.04);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: floatSlow 12s ease-in-out infinite;
+}
+
+.about-hero::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border: 1px solid rgba(232,168,124,0.1);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: float 6s ease-in-out infinite;
+    pointer-events: none;
 }
 
 .about-hero h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 2.5rem;
-    margin-bottom: 10px;
-    border: none;
-    color: #f7e6d1;
-    letter-spacing: 2px;
+    font-size: 3.2rem;
+    color: #f5deb3;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+    position: relative;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 40px rgba(232,168,124,0.15);
+    animation: fadeUp 0.8s ease both;
 }
 
 .about-hero p {
-    font-size: 1.2rem;
-    color: #f0d9c0;
+    font-size: 1.05rem;
+    color: #e8d5b7;
     font-style: italic;
+    position: relative;
+    animation: fadeUp 0.8s ease 0.2s both;
 }
 
+/* Story */
 .about-story {
-    max-width: 700px;
-    margin: 50px auto;
-    padding: 0 20px;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 70px 24px 50px;
     text-align: center;
+    perspective: 800px;
 }
 
 .about-story h2 {
     font-family: 'Playfair Display', serif;
-    color: #4b2e2e;
-    font-size: 1.8rem;
-    margin-bottom: 16px;
+    color: #3d2314;
+    font-size: 2.2rem;
+    margin-bottom: 24px;
+    text-shadow: 0 2px 8px rgba(44,26,14,0.1);
+}
+
+.about-story h2::after {
+    content: '';
+    display: block;
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, transparent, #e8a87c, transparent);
+    margin: 14px auto 0;
+    border-radius: 2px;
 }
 
 .about-story p {
-    color: #5a3a3a;
+    color: #6b4226;
     font-size: 1.05rem;
-    line-height: 1.8;
-    margin-bottom: 14px;
+    line-height: 1.95;
+    margin-bottom: 18px;
 }
 
+/* Values */
 .about-values {
+    background: linear-gradient(180deg, #faebd7 0%, #fdf6ee 100%);
+    padding: 70px 20px 80px;
+    perspective: 1000px;
+}
+
+.values-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #3d2314;
+    margin-bottom: 44px;
+    text-shadow: 0 2px 8px rgba(44,26,14,0.1);
+}
+
+.about-values-inner {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
-    padding: 40px 20px;
-    max-width: 900px;
+    gap: 26px;
+    max-width: 980px;
     margin: 0 auto;
 }
 
 .value-card {
     background: #fff;
-    border-radius: 12px;
-    padding: 28px 24px;
-    width: 200px;
+    border-radius: 22px;
+    padding: 36px 26px;
+    width: 215px;
     text-align: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    transition: transform 0.2s;
+    box-shadow:
+        0 8px 28px rgba(44,26,14,0.1),
+        0 2px 4px rgba(44,26,14,0.06),
+        0 -2px 0 rgba(255,255,255,0.9) inset;
+    transition: transform 0.4s cubic-bezier(.25,.8,.25,1), box-shadow 0.4s;
+    transform-style: preserve-3d;
+    border-bottom: 3px solid #e8a87c;
+    position: relative;
+    overflow: hidden;
 }
 
-.value-card:hover { transform: translateY(-4px); }
-
-.value-icon { font-size: 2.2rem; display: block; margin-bottom: 10px; }
-
-.value-card h3 {
-    color: #4b2e2e;
-    font-size: 1rem;
-    margin-bottom: 8px;
+.value-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.5s;
+    transform: skewX(-15deg);
 }
 
-.value-card p {
-    color: #6a3b3b;
-    font-size: 0.88rem;
-    line-height: 1.5;
+.value-card:hover::before { left: 150%; }
+
+.value-card:hover {
+    transform: perspective(700px) rotateX(-6deg) rotateY(4deg) translateY(-10px) scale(1.04);
+    box-shadow:
+        10px 22px 48px rgba(44,26,14,0.18),
+        -4px -4px 0 rgba(255,255,255,0.7) inset;
 }
+
+.value-icon {
+    width: 66px; height: 66px;
+    background: linear-gradient(135deg, #faebd7, #f5deb3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    margin: 0 auto 16px;
+    box-shadow:
+        0 4px 16px rgba(201,149,106,0.3),
+        0 2px 0 rgba(255,255,255,0.8) inset;
+    transition: transform 0.4s;
+}
+
+.value-card:hover .value-icon {
+    transform: perspective(400px) rotateY(25deg) scale(1.12);
+}
+
+.value-card h3 { color: #3d2314; font-size: 1rem; margin-bottom: 10px; }
+.value-card p  { color: #7a4f35; font-size: 0.86rem; line-height: 1.65; }
 
 @media (max-width: 600px) {
-    .about-hero h1 { font-size: 1.8rem; }
-    .value-card { width: 160px; }
+    .about-hero h1 { font-size: 2.1rem; }
+    .value-card { width: 165px; padding: 26px 16px; }
 }

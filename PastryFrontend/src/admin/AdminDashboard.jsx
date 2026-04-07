@@ -4,6 +4,7 @@ import MenuManager from './MenuManager';
 import CakeRequestsManager from './CakeRequestsManager';
 import MessagesManager from './MessagesManager';
 import ProfileManager from './ProfileManager';
+import DashboardStats from './DashboardStats';
 import './admin.css';
 
 const TABS = ['Menu', 'Cake Requests', 'Messages'];
@@ -55,6 +56,7 @@ function AdminDashboard() {
                     <h2>{activeTab}</h2>
                 </div>
                 <div className="admin-content">
+                    <DashboardStats />
                     {activeTab === 'Menu' && <MenuManager />}
                     {activeTab === 'Cake Requests' && <CakeRequestsManager />}
                     {activeTab === 'Messages' && <MessagesManager />}

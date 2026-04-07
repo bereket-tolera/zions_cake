@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { getAllMenuItemsAdmin, createMenuItem, updateMenuItem, deleteMenuItem } from '../services/api';
-import { uploadImage } from '../services/api';
+import { getAllMenuItemsAdmin, createMenuItem, updateMenuItem, deleteMenuItem, uploadImage } from '../services/api';
+import ConfirmModal from './ConfirmModal';
 
 const EMPTY_FORM = { name: '', category: 'Cake', ingredients: '', price: '', imageUrl: '', isAvailable: true };
 
@@ -12,6 +12,7 @@ function MenuManager() {
     const [msg, setMsg] = useState(null);
     const [imagePreview, setImagePreview] = useState(null);
     const [uploading, setUploading] = useState(false);
+    const [confirmId, setConfirmId] = useState(null);
     const fileInputRef = useRef();
 
     const load = async () => {
@@ -75,11 +76,15 @@ function MenuManager() {
     };
 
     const handleDelete = async (id) => {
-        if (!window.confirm('Delete this item?')) return;
+        setConfirmId(id);
+    };
+
+    const confirmDelete = async () => {
         try {
-            await deleteMenuItem(id);
+            await deleteMenuItem(confirmId);
             load();
         } catch { setMsg({ type: 'error', text: 'Failed to delete' }); }
+        finally { setConfirmId(null); }
     };
 
     const handleCancel = () => {
@@ -91,6 +96,13 @@ function MenuManager() {
 
     return (
         <div className="manager">
+            {confirmId && (
+                <ConfirmModal
+                    message="This will permanently delete the menu item."
+                    onConfirm={confirmDelete}
+                    onCancel={() => setConfirmId(null)}
+                />
+            )}
             {msg && <div className={`alert alert-${msg.type}`}>{msg.text}</div>}
 
             <form className="admin-form" onSubmit={handleSubmit}>

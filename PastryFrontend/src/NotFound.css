@@ -1,0 +1,62 @@
+.notfound {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #1a0a04 0%, #3d1a08 50%, #6b3010 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lato', sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+
+.notfound-content { animation: fadeUp 0.8s ease both; }
+
+.notfound-icon {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 16px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.notfound h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 7rem;
+    color: #e8a87c;
+    line-height: 1;
+    margin-bottom: 8px;
+    text-shadow: 0 4px 24px rgba(232,168,124,0.4), 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.notfound h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #f5deb3;
+    margin-bottom: 16px;
+}
+
+.notfound p {
+    color: #e8d5b7;
+    font-size: 1rem;
+    margin-bottom: 36px;
+    max-width: 360px;
+    line-height: 1.7;
+}
+
+.notfound-btn {
+    display: inline-block;
+    padding: 14px 40px;
+    background: linear-gradient(135deg, #e8a87c, #c9956a);
+    color: #2c1a0e;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    box-shadow: 0 6px 24px rgba(232,168,124,0.4);
+}
+
+.notfound-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 12px 32px rgba(232,168,124,0.5);
+}

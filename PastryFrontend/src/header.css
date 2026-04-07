@@ -2,109 +2,110 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 14px 28px;
-    background-color: #4b2e2e;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    padding: 0 40px;
+    height: 70px;
+    background: linear-gradient(90deg, #1a0a04 0%, #3d1a08 50%, #1a0a04 100%);
+    box-shadow:
+        0 4px 20px rgba(44,26,14,0.5),
+        0 1px 0 rgba(232,168,124,0.15) inset;
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 200;
+    transform-style: preserve-3d;
 }
 
 .header-brand {
     font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    color: #f7e6d1;
-    letter-spacing: 3px;
-    font-weight: bold;
+    font-size: 1.5rem;
+    color: #f5deb3;
+    letter-spacing: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4), 0 0 20px rgba(232,168,124,0.2);
+    transition: text-shadow 0.3s;
+}
+
+.header-brand:hover {
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4), 0 0 30px rgba(232,168,124,0.4);
 }
 
 nav ul {
     list-style: none;
-    padding: 0;
-    margin: 0;
+    padding: 0; margin: 0;
     display: flex;
-    gap: 6px;
+    gap: 4px;
     align-items: center;
 }
 
 nav ul li a,
 nav ul li .nav-contact {
     text-decoration: none;
-    color: #f0d9c0;
-    font-size: 0.95rem;
-    padding: 7px 14px;
+    color: #e8d5b7;
+    font-size: 0.82rem;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 16px;
     border-radius: 6px;
-    transition: background 0.2s, color 0.2s;
+    transition: all 0.25s;
     cursor: pointer;
     display: block;
+    position: relative;
 }
+
+nav ul li a::after,
+nav ul li .nav-contact::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: 16px; right: 16px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e8a87c, transparent);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+}
+
+nav ul li a:hover::after,
+nav ul li .nav-contact:hover::after,
+nav ul li a.active::after { transform: scaleX(1); }
 
 nav ul li a:hover,
 nav ul li .nav-contact:hover,
 nav ul li a.active {
-    background: rgba(255,255,255,0.15);
-    color: #fff;
+    color: #f5deb3;
+    text-shadow: 0 0 12px rgba(232,168,124,0.4);
 }
 
-/* Hamburger icon */
-.menu-icon {
-    display: none;
-    cursor: pointer;
-    padding: 6px;
-}
+/* Hamburger */
+.menu-icon { display: none; cursor: pointer; padding: 6px; flex-direction: column; gap: 5px; }
 
 .hamburger,
 .hamburger::before,
 .hamburger::after {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: #f0d9c0;
-    border-radius: 2px;
-    transition: all 0.3s;
-    position: relative;
+    display: block; width: 24px; height: 2px;
+    background: #e8d5b7; border-radius: 2px;
+    transition: all 0.3s; position: relative;
 }
 
-.hamburger::before,
-.hamburger::after {
-    content: '';
-    position: absolute;
-    left: 0;
-}
-
+.hamburger::before, .hamburger::after { content: ''; position: absolute; left: 0; }
 .hamburger::before { top: -7px; }
-.hamburger::after { top: 7px; }
-
+.hamburger::after  { top: 7px; }
 .hamburger.open { background: transparent; }
 .hamburger.open::before { transform: rotate(45deg); top: 0; }
-.hamburger.open::after { transform: rotate(-45deg); top: 0; }
+.hamburger.open::after  { transform: rotate(-45deg); top: 0; }
 
 @media (max-width: 768px) {
-    .menu-icon { display: block; }
-
+    .header { padding: 0 20px; }
+    .menu-icon { display: flex; }
     .nav {
         display: none;
-        position: absolute;
-        top: 58px;
-        left: 0;
-        right: 0;
-        background: #4b2e2e;
-        border-top: 1px solid rgba(255,255,255,0.1);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        position: absolute; top: 70px; left: 0; right: 0;
+        background: #1a0a04;
+        border-top: 1px solid rgba(232,168,124,0.15);
+        box-shadow: 0 12px 32px rgba(0,0,0,0.4);
     }
-
     .nav.open { display: block; }
-
-    nav ul {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 8px 0;
-        gap: 0;
-    }
-
-    nav ul li a,
-    nav ul li .nav-contact {
-        padding: 12px 24px;
-        border-radius: 0;
-    }
+    nav ul { flex-direction: column; align-items: stretch; padding: 10px 0; gap: 0; }
+    nav ul li a, nav ul li .nav-contact { padding: 14px 28px; border-radius: 0; font-size: 0.82rem; }
+    nav ul li a::after, nav ul li .nav-contact::after { display: none; }
 }
