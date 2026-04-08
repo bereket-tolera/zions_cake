@@ -1,177 +1,21 @@
-.about {
-    background-color: #fdf6ee;
-    min-height: 100vh;
-    font-family: 'Lato', sans-serif;
-    overflow: hidden;
-}
-
-.about-hero {
-    background: linear-gradient(160deg, #1a0a04 0%, #3d1a08 50%, #6b3010 100%);
-    text-align: center;
-    padding: 90px 20px 80px;
-    position: relative;
-    overflow: hidden;
-}
-
-.about-hero::before {
-    content: '✦';
-    position: absolute;
-    font-size: 18rem;
-    color: rgba(232,168,124,0.04);
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-    animation: floatSlow 12s ease-in-out infinite;
-}
-
-.about-hero::after {
-    content: '';
-    position: absolute;
-    width: 300px; height: 300px;
-    border: 1px solid rgba(232,168,124,0.1);
-    border-radius: 50%;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    animation: float 6s ease-in-out infinite;
-    pointer-events: none;
-}
-
-.about-hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 3.2rem;
-    color: #f5deb3;
-    letter-spacing: 3px;
-    margin-bottom: 14px;
-    position: relative;
-    text-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 40px rgba(232,168,124,0.15);
-    animation: fadeUp 0.8s ease both;
-}
-
-.about-hero p {
-    font-size: 1.05rem;
-    color: #e8d5b7;
-    font-style: italic;
-    position: relative;
-    animation: fadeUp 0.8s ease 0.2s both;
-}
-
-/* Story */
-.about-story {
-    max-width: 740px;
-    margin: 0 auto;
-    padding: 70px 24px 50px;
-    text-align: center;
-    perspective: 800px;
-}
-
-.about-story h2 {
-    font-family: 'Playfair Display', serif;
-    color: #3d2314;
-    font-size: 2.2rem;
-    margin-bottom: 24px;
-    text-shadow: 0 2px 8px rgba(44,26,14,0.1);
-}
-
-.about-story h2::after {
-    content: '';
-    display: block;
-    width: 60px; height: 2px;
-    background: linear-gradient(90deg, transparent, #e8a87c, transparent);
-    margin: 14px auto 0;
-    border-radius: 2px;
-}
-
-.about-story p {
-    color: #6b4226;
-    font-size: 1.05rem;
-    line-height: 1.95;
-    margin-bottom: 18px;
-}
-
-/* Values */
-.about-values {
-    background: linear-gradient(180deg, #faebd7 0%, #fdf6ee 100%);
-    padding: 70px 20px 80px;
-    perspective: 1000px;
-}
-
-.values-title {
-    text-align: center;
-    font-family: 'Playfair Display', serif;
-    font-size: 2.2rem;
-    color: #3d2314;
-    margin-bottom: 44px;
-    text-shadow: 0 2px 8px rgba(44,26,14,0.1);
-}
-
-.about-values-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 26px;
-    max-width: 980px;
-    margin: 0 auto;
-}
-
-.value-card {
-    background: #fff;
-    border-radius: 22px;
-    padding: 36px 26px;
-    width: 215px;
-    text-align: center;
-    box-shadow:
-        0 8px 28px rgba(44,26,14,0.1),
-        0 2px 4px rgba(44,26,14,0.06),
-        0 -2px 0 rgba(255,255,255,0.9) inset;
-    transition: transform 0.4s cubic-bezier(.25,.8,.25,1), box-shadow 0.4s;
-    transform-style: preserve-3d;
-    border-bottom: 3px solid #e8a87c;
-    position: relative;
-    overflow: hidden;
-}
-
-.value-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: -100%;
-    width: 60%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-    transition: left 0.5s;
-    transform: skewX(-15deg);
-}
-
+.about { background: var(--cream); min-height: 100vh; font-family: 'Outfit', sans-serif; overflow: hidden; }
+.about-hero { background: linear-gradient(135deg, var(--plum), var(--plum-mid), var(--rose-dark)); text-align: center; padding: 100px 20px 90px; position: relative; overflow: hidden; }
+.about-hero::before { content: '✦'; position: absolute; font-size: 20rem; color: rgba(212,168,67,0.05); top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; animation: floatSlow 14s ease-in-out infinite; }
+.about-hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: #fff; letter-spacing: 3px; margin-bottom: 14px; position: relative; text-shadow: 0 4px 24px rgba(0,0,0,0.3); animation: fadeUp 0.8s ease both; }
+.about-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.8); font-style: italic; position: relative; animation: fadeUp 0.8s ease 0.2s both; }
+.about-story { max-width: 760px; margin: 0 auto; padding: 80px 24px 56px; text-align: center; }
+.about-story h2 { font-family: 'Playfair Display', serif; color: var(--text); font-size: 2.4rem; margin-bottom: 24px; }
+.about-story h2::after { content: ''; display: block; width: 60px; height: 2px; background: linear-gradient(90deg, transparent, var(--rose-deep), transparent); margin: 14px auto 0; border-radius: 2px; }
+.about-story p { color: var(--text-mid); font-size: 1.05rem; line-height: 2; margin-bottom: 18px; }
+.about-values { background: linear-gradient(180deg, var(--cream-mid) 0%, var(--cream) 100%); padding: 80px 20px; }
+.values-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--text); margin-bottom: 48px; }
+.about-values-inner { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; max-width: 1000px; margin: 0 auto; }
+.value-card { background: var(--white); border-radius: 24px; padding: 40px 28px; width: 220px; text-align: center; box-shadow: 0 8px 28px var(--shadow-plum); transition: transform 0.4s cubic-bezier(.25,.8,.25,1), box-shadow 0.4s; border-bottom: 3px solid var(--rose-deep); position: relative; overflow: hidden; }
+.value-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent); transition: left 0.5s; transform: skewX(-15deg); }
 .value-card:hover::before { left: 150%; }
-
-.value-card:hover {
-    transform: perspective(700px) rotateX(-6deg) rotateY(4deg) translateY(-10px) scale(1.04);
-    box-shadow:
-        10px 22px 48px rgba(44,26,14,0.18),
-        -4px -4px 0 rgba(255,255,255,0.7) inset;
-}
-
-.value-icon {
-    width: 66px; height: 66px;
-    background: linear-gradient(135deg, #faebd7, #f5deb3);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.7rem;
-    margin: 0 auto 16px;
-    box-shadow:
-        0 4px 16px rgba(201,149,106,0.3),
-        0 2px 0 rgba(255,255,255,0.8) inset;
-    transition: transform 0.4s;
-}
-
-.value-card:hover .value-icon {
-    transform: perspective(400px) rotateY(25deg) scale(1.12);
-}
-
-.value-card h3 { color: #3d2314; font-size: 1rem; margin-bottom: 10px; }
-.value-card p  { color: #7a4f35; font-size: 0.86rem; line-height: 1.65; }
-
-@media (max-width: 600px) {
-    .about-hero h1 { font-size: 2.1rem; }
-    .value-card { width: 165px; padding: 26px 16px; }
-}
+.value-card:hover { transform: perspective(700px) rotateX(-6deg) rotateY(4deg) translateY(-12px) scale(1.04); box-shadow: 12px 24px 52px rgba(74,25,66,0.2); }
+.value-icon { width: 70px; height: 70px; background: linear-gradient(135deg, var(--cream-mid), var(--cream-warm)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 18px; box-shadow: 0 4px 16px var(--shadow-rose); transition: transform 0.4s; }
+.value-card:hover .value-icon { transform: perspective(400px) rotateY(25deg) scale(1.12); }
+.value-card h3 { font-family: 'Playfair Display', serif; color: var(--text); font-size: 1.1rem; margin-bottom: 10px; }
+.value-card p { color: var(--text-mid); font-size: 0.86rem; line-height: 1.65; }
+@media (max-width: 600px) { .about-hero h1 { font-size: 2.2rem; } .value-card { width: 170px; padding: 28px 18px; } }

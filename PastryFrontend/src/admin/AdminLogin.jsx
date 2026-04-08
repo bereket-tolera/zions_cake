@@ -15,9 +15,26 @@ function AdminLogin() {
         setError(null);
         try {
             const res = await login(form.username, form.password);
-            localStorage.setItem('token', res.data.token);
-            localStorage.setItem('adminUser', res.data.username);
-            navigate('/admin/dashboard');
+            const { token, username, role } = res.data;
+            localStorage.setItem('token', token);
+            localStorage.setItem('adminUser', username);
+            localStorage.setItem('adminRole', role);
+
+            // Decode JWT to extract BranchId claim
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                const branchId =
+                    payload['BranchId'] ||
+                    payload['branchId'] ||
+                    payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/branchid'] ||
+                    null;
+                if (branchId) localStorage.setItem('adminBranchId', branchId);
+                else localStorage.removeItem('adminBranchId');
+            } catch {
+                localStorage.removeItem('adminBranchId');
+            }
+
+            navigate('/dashboard');
         } catch {
             setError('Invalid username or password');
         } finally {

@@ -1,0 +1,14 @@
+.confirmation-page { min-height: 100vh; background: linear-gradient(135deg, var(--plum), var(--plum-mid), var(--rose-dark)); display: flex; align-items: center; justify-content: center; padding: 20px; font-family: 'Outfit', sans-serif; }
+.confirmation-box { background: var(--cream); border-radius: 28px; padding: 56px 48px; max-width: 520px; width: 100%; text-align: center; box-shadow: 0 24px 64px rgba(74,25,66,0.4); border-top: 4px solid var(--gold); animation: fadeUp 0.7s ease both; }
+.confirmation-icon { font-size: 4.5rem; display: block; margin-bottom: 18px; }
+.confirmation-box h1 { font-family: 'Playfair Display', serif; color: var(--text); font-size: 2.4rem; margin-bottom: 14px; }
+.confirmation-box > p { color: var(--text-mid); font-size: 0.95rem; line-height: 1.7; margin-bottom: 32px; }
+.order-number-box { background: linear-gradient(135deg, var(--cream-mid), var(--cream-warm)); border-radius: 20px; padding: 28px; margin-bottom: 36px; border: 1px solid var(--cream-warm); }
+.order-number-box p { color: var(--text-soft); font-size: 0.78rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin: 0 0 10px; }
+.order-number-box h2 { font-family: 'Playfair Display', serif; color: var(--text); font-size: 2.2rem; margin: 0 0 8px; letter-spacing: 3px; }
+.order-number-hint { color: var(--text-soft); font-size: 0.8rem; margin: 0; }
+.confirmation-actions { display: flex; flex-direction: column; gap: 12px; }
+.btn-track { display: block; padding: 15px; background: linear-gradient(135deg, var(--plum), var(--plum-mid)); color: #fff; border-radius: 50px; font-weight: 700; font-size: 0.9rem; letter-spacing: 1.5px; text-transform: uppercase; transition: all 0.25s; box-shadow: 0 4px 18px var(--shadow-plum); }
+.btn-track:hover { transform: translateY(-2px); box-shadow: 0 8px 28px var(--shadow-plum); }
+.btn-back { display: block; padding: 13px; color: var(--text-mid); font-size: 0.88rem; border: 1px solid var(--cream-warm); border-radius: 50px; transition: all 0.2s; }
+.btn-back:hover { background: var(--cream-mid); color: var(--text); }

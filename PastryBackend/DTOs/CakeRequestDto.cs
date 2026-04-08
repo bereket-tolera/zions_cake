@@ -8,5 +8,6 @@ public record CreateCakeRequestDto(
     string Flavor,
     string? Message,
     string? SpecialInstructions,
-    DateTime EventDate
+    DateTime EventDate,
+    int BranchId
 );

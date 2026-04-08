@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using PastryBackend.Data;
 using PastryBackend.DTOs;
@@ -15,10 +16,12 @@ public class ContactController : ControllerBase
 
     public ContactController(AppDbContext db) => _db = db;
 
-    // Public - customers send messages
+    [EnableRateLimiting("public")]
     [HttpPost]
     public async Task<IActionResult> Send([FromBody] CreateContactMessageRequest request)
     {
+        if (!ModelState.IsValid)
+            return BadRequest(ModelState);
         var msg = new ContactMessage
         {
             Name = request.Name,
@@ -30,20 +33,18 @@ public class ContactController : ControllerBase
         return Ok(new { message = "Message sent successfully" });
     }
 
-    // Admin only
-    [Authorize(Roles = "Admin")]
+    [Authorize]
     [HttpGet]
     public async Task<IActionResult> GetAll([FromQuery] bool? unreadOnly)
     {
         var query = _db.ContactMessages.AsQueryable();
         if (unreadOnly == true)
             query = query.Where(m => !m.IsRead);
-
         var messages = await query.OrderByDescending(m => m.CreatedAt).ToListAsync();
         return Ok(messages);
     }
 
-    [Authorize(Roles = "Admin")]
+    [Authorize]
     [HttpPatch("{id}/read")]
     public async Task<IActionResult> MarkRead(int id)
     {
@@ -54,7 +55,7 @@ public class ContactController : ControllerBase
         return NoContent();
     }
 
-    [Authorize(Roles = "Admin")]
+    [Authorize]
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {

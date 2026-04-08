@@ -1,33 +1,52 @@
 import React, { useState, useEffect } from 'react';
 import Header from './header';
 import Footer from './footer';
-import { submitCakeRequest } from './services/api';
+import { submitCakeRequest, getBranches } from './services/api';
 import './order.css';
 
 function Order() {
+    const [branches, setBranches] = useState([]);
     const [form, setForm] = useState({
         customerName: '', customerPhone: '', cakeType: 'Birthday',
         size: 'Medium (8")', flavor: '', message: '',
-        specialInstructions: '', eventDate: '',
+        specialInstructions: '', eventDate: '', branchId: ''
     });
     const [status, setStatus] = useState(null);
+    const [orderNumber, setOrderNumber] = useState(null);
     const [submitting, setSubmitting] = useState(false);
 
-    useEffect(() => { document.title = "Order a Cake — Zion's Pastry"; }, []);
+    useEffect(() => {
+        document.title = "Order a Cake — Zion's Pastry";
+        getBranches().then(r => {
+            setBranches(r.data);
+            if (r.data.length > 0) setForm(f => ({ ...f, branchId: r.data[0].id }));
+        });
+    }, []);
 
     const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setSubmitting(true);
-        setStatus(null);
+        setSubmitting(true); setStatus(null);
         try {
-            await submitCakeRequest({ ...form, eventDate: new Date(form.eventDate).toISOString() });
+            if (!form.branchId) {
+                setStatus('error');
+                setSubmitting(false);
+                return;
+            }
+            const res = await submitCakeRequest({
+                ...form,
+                branchId: parseInt(form.branchId),
+                eventDate: new Date(form.eventDate).toISOString(),
+            });
             setStatus('success');
+            setOrderNumber(res.data.orderNumber);
             setForm({ customerName: '', customerPhone: '', cakeType: 'Birthday',
-                size: 'Medium (8")', flavor: '', message: '', specialInstructions: '', eventDate: '' });
-        } catch {
-            setStatus('error');
+                size: 'Medium (8")', flavor: '', message: '', specialInstructions: '',
+                eventDate: '', branchId: branches[0]?.id || '' });
+        } catch (err) {
+            const msg = err.response?.data?.message || 'Something went wrong. Please try again or call us directly.';
+            setStatus(msg);
         } finally {
             setSubmitting(false);
         }
@@ -36,7 +55,6 @@ function Order() {
     return (
         <div className="order-page">
             <Header currentPage="order-a-cake" />
-
             <div className="order-hero">
                 <h1>Custom Cake Request</h1>
                 <p>Tell us your vision and we'll bring it to life</p>
@@ -44,10 +62,13 @@ function Order() {
 
             <div className="order-container">
                 {status === 'success' && (
-                    <div className="alert-success">🎉 Your request has been submitted! We'll contact you soon.</div>
+                    <div className="alert-success">
+                        🎉 Request submitted! Your order number is <strong>{orderNumber}</strong>
+                        <br /><a href={`/track?order=${orderNumber}`} style={{ color: '#2d6a4f', fontWeight: 700 }}>Track your order →</a>
+                    </div>
                 )}
-                {status === 'error' && (
-                    <div className="alert-error">Something went wrong. Please try again or call us directly.</div>
+                {status && status !== 'success' && (
+                    <div className="alert-error">{status}</div>
                 )}
 
                 <form className="order-form" onSubmit={handleSubmit}>
@@ -64,24 +85,24 @@ function Order() {
                         </div>
                     </div>
 
+                    <div className="form-group">
+                        <label>Branch</label>
+                        <select name="branchId" value={form.branchId} onChange={handleChange} required>
+                            {branches.map(b => <option key={b.id} value={b.id}>{b.name} — {b.address}</option>)}
+                        </select>
+                    </div>
+
                     <div className="form-row">
                         <div className="form-group">
                             <label>Cake Type</label>
                             <select name="cakeType" value={form.cakeType} onChange={handleChange}>
-                                <option>Birthday</option>
-                                <option>Wedding</option>
-                                <option>Anniversary</option>
-                                <option>Baby Shower</option>
-                                <option>Custom</option>
+                                {['Birthday','Wedding','Anniversary','Baby Shower','Custom'].map(t => <option key={t}>{t}</option>)}
                             </select>
                         </div>
                         <div className="form-group">
                             <label>Size</label>
                             <select name="size" value={form.size} onChange={handleChange}>
-                                <option>Small (6")</option>
-                                <option>Medium (8")</option>
-                                <option>Large (10")</option>
-                                <option>Extra Large (12")</option>
+                                {['Small (6")','Medium (8")','Large (10")','Extra Large (12")'].map(s => <option key={s}>{s}</option>)}
                             </select>
                         </div>
                     </div>

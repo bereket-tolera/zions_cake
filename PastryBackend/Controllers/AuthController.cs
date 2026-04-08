@@ -27,7 +27,8 @@ public class AuthController : ControllerBase
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
-        var user = await _db.Users.FirstOrDefaultAsync(u => u.Username == request.Username);
+        var user = await _db.Users.Include(u => u.Branch)
+            .FirstOrDefaultAsync(u => u.Username == request.Username);
         if (user == null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
             return Unauthorized(new { message = "Invalid credentials" });
 
@@ -43,16 +44,16 @@ public class AuthController : ControllerBase
 
         var admin = new User
         {
-            Username = "admin",
+            Username = "superadmin",
             PasswordHash = BCrypt.Net.BCrypt.HashPassword("admin123"),
-            Role = "Admin"
+            Role = "SuperAdmin"
         };
         _db.Users.Add(admin);
         await _db.SaveChangesAsync();
-        return Ok(new { message = "Admin created. Username: admin, Password: admin123" });
+        return Ok(new { message = "SuperAdmin created. Username: superadmin, Password: admin123" });
     }
 
-    [Authorize(Roles = "Admin")]
+    [Authorize]
     [HttpGet("profile")]
     public async Task<IActionResult> GetProfile()
     {
@@ -62,7 +63,7 @@ public class AuthController : ControllerBase
         return Ok(new { user.Id, user.Username, user.Role, user.CreatedAt });
     }
 
-    [Authorize(Roles = "Admin")]
+    [Authorize]
     [HttpPut("profile")]
     public async Task<IActionResult> UpdateProfile([FromBody] UpdateProfileRequest request)
     {
@@ -80,7 +81,7 @@ public class AuthController : ControllerBase
         return Ok(new { message = "Profile updated", token, username = user.Username });
     }
 
-    [Authorize(Roles = "Admin")]
+    [Authorize]
     [HttpPut("change-password")]
     public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordRequest request)
     {
@@ -100,12 +101,15 @@ public class AuthController : ControllerBase
     {
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!));
         var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-        var claims = new[]
+        var claims = new List<Claim>
         {
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new Claim(ClaimTypes.Name, user.Username),
             new Claim(ClaimTypes.Role, user.Role)
         };
+        if (user.BranchId.HasValue)
+            claims.Add(new Claim("BranchId", user.BranchId.Value.ToString()));
+
         var token = new JwtSecurityToken(
             issuer: _config["Jwt:Issuer"],
             audience: _config["Jwt:Audience"],

@@ -8,15 +8,13 @@ namespace PastryBackend.Controllers;
 public class UploadController : ControllerBase
 {
     private readonly IWebHostEnvironment _env;
-    private readonly IConfiguration _config;
 
-    public UploadController(IWebHostEnvironment env, IConfiguration config)
+    public UploadController(IWebHostEnvironment env)
     {
         _env = env;
-        _config = config;
     }
 
-    [Authorize(Roles = "Admin")]
+    [Authorize]
     [HttpPost]
     public async Task<IActionResult> Upload(IFormFile file)
     {
@@ -28,11 +26,7 @@ public class UploadController : ControllerBase
         if (!allowed.Contains(ext))
             return BadRequest(new { message = "Only jpg, png, webp allowed" });
 
-        // Use ContentRootPath/wwwroot as fallback if WebRootPath is null
-        var webRoot = _env.WebRootPath
-            ?? Path.Combine(_env.ContentRootPath, "wwwroot");
-
-        var uploadsDir = Path.Combine(webRoot, "uploads");
+        var uploadsDir = Path.Combine(_env.ContentRootPath, "wwwroot", "uploads");
         Directory.CreateDirectory(uploadsDir);
 
         var fileName = $"{Guid.NewGuid()}{ext}";
@@ -41,10 +35,24 @@ public class UploadController : ControllerBase
         using var stream = new FileStream(filePath, FileMode.Create);
         await file.CopyToAsync(stream);
 
-        // Always return http for local dev
-        var host = Request.Host.Value;
-        var scheme = "http";
-        var url = $"{scheme}://{host}/uploads/{fileName}";
+        var url = $"{Request.Scheme}://{Request.Host}/uploads/{fileName}";
         return Ok(new { url });
+    }
+
+    [Authorize]
+    [HttpDelete]
+    public IActionResult DeleteImage([FromQuery] string fileName)
+    {
+        if (string.IsNullOrWhiteSpace(fileName))
+            return BadRequest(new { message = "fileName is required" });
+
+        // Prevent path traversal
+        var safeFileName = Path.GetFileName(fileName);
+        var filePath = Path.Combine(_env.ContentRootPath, "wwwroot", "uploads", safeFileName);
+
+        if (System.IO.File.Exists(filePath))
+            System.IO.File.Delete(filePath);
+
+        return Ok(new { message = "Deleted" });
     }
 }

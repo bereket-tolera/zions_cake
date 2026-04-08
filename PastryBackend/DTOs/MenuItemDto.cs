@@ -7,7 +7,8 @@ public record MenuItemDto(
     string Ingredients,
     decimal Price,
     string? ImageUrl,
-    bool IsAvailable
+    bool IsAvailable,
+    int BranchId
 );
 
 public record CreateMenuItemRequest(
